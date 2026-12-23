@@ -1,0 +1,31 @@
+# Grimm: El Diario de la Tía Marie
+
+> Sitio temático en español sobre la serie Grimm (TMDB 39351): episodios con reproductor, bestiario Wesen con buscador y filtros, elenco completo con fichas, y galería de imágenes de TMDB.
+
+## Rutas principales
+
+- [Inicio](https://github.com/DevBroken/grimm): portada con sinopsis, temporadas y Wesen destacados.
+- [Episodios](/episodios): las 6 temporadas y la lista de episodios por temporada.
+- [Temporada](/episodios/temporada/1): episodios de una temporada, con fecha, duración y nota.
+- [Reproducir episodio](/ver/1/1): reproductor externo por episodio, con selector de episodio, anterior y siguiente, y sinopsis.
+- [Bestiario Wesen](/wesen): buscador en tiempo real y filtro por categoría sobre datos locales.
+- [Ficha Wesen](/wesen/blutbad): etimología, primera aparición, descripción, notas del Grimm e imagen.
+- [Elenco](/elenco): 965 personas ordenadas por episodios, con buscador por actor o personaje y filtros de foto, género y episodios.
+- [Ficha de actor](/elenco/206757-david-giuntoli): biografía, foto, datos de nacimiento y trabajos conocidos.
+- [Galería](/galeria): 289 imágenes de TMDB (fondos, pósters, logos, pósters de temporada y stills de episodio) con filtros por tipo, idioma y temporada, y visor a pantalla completa.
+
+## Datos y tecnología
+
+- Frontend: Vite más React (JavaScript) y React Router DOM, con CSS nativo moderno sin frameworks de estilos.
+- Datos de la serie, episodios, elenco e imágenes: API de TMDB, accedida siempre desde el cliente vía un proxy serverless propio en `/api/tmdb`. La clave `TMDB_API_KEY` vive solo en el servidor y nunca en el frontend.
+- Bestiario: archivo local `src/data/wesen.json` (24 criaturas), con imágenes guardadas en `public/img/wesen/` y atribución a Grimm Wiki bajo licencia CC BY-SA.
+- Reproductor: iframe externo configurable con la variable `VITE_PLAYER_BASE_URL`.
+- Despliegue: Vercel, con `vercel.json` para reescrituras SPA y variables de entorno documentadas en `.env.example`.
+- Paquetes: pnpm. Código con indentación de 4 espacios, alias `@components`, `@pages`, `@services`, `@hooks`, `@lib`, `@styles` y `@data`.
+- Accesibilidad: objetivo WCAG 2.2 AA a AAA, con contraste medido, objetivos táctiles de 44 px, estados de carga y error, y texto alternativo descriptivo.
+- Atribución obligatoria en el pie: los datos y las imágenes son de TMDB y el producto no está certificado por TMDB.
+
+## Opcional
+
+- [Repositorio](https://github.com/DevBroken/grimm): código fuente completo del sitio.
+- [Decisiones de arquitectura](https://github.com/DevBroken/grimm/blob/main/adr.json): registro de decisiones técnicas del proyecto en JSON.

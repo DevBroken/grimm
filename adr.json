@@ -1,0 +1,144 @@
+{
+    "project": "Grimm: El Diario de la Tía Marie",
+    "repository": "https://github.com/DevBroken/grimm",
+    "format": "adr-index/1",
+    "description": "Registro de decisiones de arquitectura del sitio. Cada entrada resume contexto, decisión y consecuencias al momento de documentarla.",
+    "decisions": [
+        {
+            "id": "ADR-0001",
+            "title": "Vite + React en JavaScript con rutas del cliente",
+            "status": "accepted",
+            "date": "2026-12-22",
+            "context": "La aplicación es un catálogo temático de una sola serie, con rutas legibles por contenido: inicio, episodios, temporadas, reproducir, bestiario, galería y elenco con fichas.",
+            "decision": "Usar Vite + React en JavaScript (sin TypeScript) con React Router DOM y rutas amigables como /episodios, /ver/:temporada/:episodio, /wesen/:slug y /elenco/:idSlug.",
+            "consequences": [
+                "Arranque y recarga en desarrollo muy rápidos con Vite.",
+                "JavaScript sin tipos agregados por simplicidad, a cambio de menos seguridad estática."
+            ],
+            "alternatives": [
+                "TypeScript: rechazado por complejidad innecesaria para este tamaño.",
+                "Next.js: rechazado, no se necesita renderizado del servidor."
+            ]
+        },
+        {
+            "id": "ADR-0002",
+            "title": "TMDB solo vía proxy serverless, clave fuera del frontend",
+            "status": "accepted",
+            "date": "2026-12-22",
+            "context": "El frontend siempre consume TMDB (serie 39351, temporadas, episodios, aggregate_credits, persona e imágenes), pero la clave de API no debe exponerse en el navegador.",
+            "decision": "Toda llamada pasa por /api/tmdb, función serverless en api/tmdb.js que lee TMDB_API_KEY del entorno, con lista blanca limitada a /tv/39351/* y /person/{id}. En desarrollo, el plugin de vite.config.js sirve el mismo endpoint leyendo .env.local.",
+            "consequences": [
+                "La clave nunca llega al cliente, ni en desarrollo ni en producción.",
+                "El proxy rechaza rutas ajenas, traversals y métodos distintos de GET."
+            ],
+            "alternatives": [
+                "Clave con prefijo VITE_ en el frontend: rechazada, quedaría pública en el bundle."
+            ]
+        },
+        {
+            "id": "ADR-0003",
+            "title": "CSS nativo moderno, separado por página en src/styles",
+            "status": "accepted",
+            "date": "2026-12-22",
+            "context": "El diseño es oscuro y temático (carbón, pergamino, rojo sangre y dorado antiguo) con Cinzel en títulos. Una sola hoja global crecía sin control.",
+            "decision": "CSS nativo con variables, anidamiento y media queries de rango, sin frameworks de estilos. src/styles/index.css guarda solo lo global y cada página o componente importa su propio archivo desde src/styles.",
+            "consequences": [
+                "Cada vista carga solo el CSS que usa y los archivos quedan cortos.",
+                "Cinzel se sirve en local desde public/fonts, sin depender de Google Fonts para la serif."
+            ],
+            "alternatives": [
+                "Tailwind u otro framework: rechazado por peso y por ocultar la estructura del CSS."
+            ]
+        },
+        {
+            "id": "ADR-0004",
+            "title": "pnpm y versiones vigentes de React y Vite",
+            "status": "accepted",
+            "date": "2026-12-22",
+            "context": "El proyecto se inició con versiones recién publicadas y se exige indentación uniforme de 4 espacios en todo el código.",
+            "decision": "Gestionar dependencias con pnpm (nunca npm), con React 19, React Router 7 y Vite 8, lockfile pnpm-lock.yaml y archivo .editorconfig con 4 espacios.",
+            "consequences": [
+                "Instalaciones más estrictas y rápidas que con npm.",
+                "El desarrollo requiere pnpm instalado en la máquina."
+            ],
+            "alternatives": [
+                "npm: rechazado por la política de seguridad del proyecto."
+            ]
+        },
+        {
+            "id": "ADR-0005",
+            "title": "Bestiario desde datos locales, imágenes propias",
+            "status": "accepted",
+            "date": "2026-12-22",
+            "context": "TMDB no trae fichas Wesen, así que el bestiario se curó a mano (24 criaturas) con texto e imágenes de Grimm Wiki, cuyas URLs remotas devuelven 403 de forma intermitente.",
+            "decision": "El bestiario lee solo src/data/wesen.json y las imágenes viven en public/img/wesen/*.webp, con enlace a la fuente y atribución CC BY-SA en el pie y en cada ficha.",
+            "consequences": [
+                "El bestiario funciona sin red y sin depender del sitio externo.",
+                "Actualizar una ficha implica editar el JSON a mano."
+            ],
+            "alternatives": [
+                "Hotlink a Fandom: rechazado por los 403 intermitentes."
+            ]
+        },
+        {
+            "id": "ADR-0006",
+            "title": "Reproductor externo configurable por entorno",
+            "status": "accepted",
+            "date": "2026-12-22",
+            "context": "El sitio no aloja video: incrusta un reproductor externo cuyo origen cambia según el despliegue y muestra opciones propias (idioma, servidor).",
+            "decision": "La URL del reproductor se arma en getPlayerUrl() desde VITE_PLAYER_BASE_URL, que admite plantilla con {tmdbId}, {season} y {episode} o base a la que se añade /tv/39351/{temporada}/{episodio}.",
+            "consequences": [
+                "Cambiar de proveedor no exige tocar código, solo la variable de entorno.",
+                "Los controles internos (subtítulos, servidores) dependen del proveedor."
+            ],
+            "alternatives": [
+                "Un único proveedor fijo en el código: rechazado por falta de flexibilidad."
+            ]
+        },
+        {
+            "id": "ADR-0007",
+            "title": "Despliegue en Vercel con reescrituras SPA",
+            "status": "accepted",
+            "date": "2026-12-22",
+            "context": "Al ser una SPA con rutas del cliente, recargar en /episodios o /ver/1/1 debe seguir funcionando en producción.",
+            "decision": "Publicar en Vercel con vercel.json reescribiendo todo el tráfico a index.html y documentando TMDB_API_KEY y VITE_PLAYER_BASE_URL en .env.example.",
+            "consequences": [
+                "Enlace directo y recarga funcionan en cualquier ruta.",
+                "La función /api/tmdb la ejecuta la propia plataforma en producción."
+            ],
+            "alternatives": [
+                "Servidor propio: innecesario para un sitio estático con una función."
+            ]
+        },
+        {
+            "id": "ADR-0008",
+            "title": "Galería agregada en cliente con still principal por episodio",
+            "status": "accepted",
+            "date": "2026-12-22",
+            "context": "TMDB expone imágenes por serie, temporada y episodio. Pedir el endpoint de imágenes de los 123 episodios en cada visita serían 123 llamadas extra, lentas y cerca del límite de tasa.",
+            "decision": "getGallery() combina en 13 pedidos el endpoint de imágenes de la serie, los de las 6 temporadas y los datos de temporada, usando de cada episodio su still_path principal. Total: 289 imágenes únicas filtrables por tipo, idioma y temporada.",
+            "consequences": [
+                "La galería carga rápido y completa en lo esencial.",
+                "No incluye variantes secundarias de still por episodio."
+            ],
+            "alternatives": [
+                "123 llamadas a episode/images: rechazado por lentitud y tasa de la API."
+            ]
+        },
+        {
+            "id": "ADR-0009",
+            "title": "Alias de ruta @ en Vite y jsconfig",
+            "status": "accepted",
+            "date": "2026-12-22",
+            "context": "Los imports relativos ../services, ../hooks, ../styles y similares se repetían en cada archivo y dificultaban mover piezas entre carpetas.",
+            "decision": "Definir alias @components, @pages, @services, @hooks, @lib, @styles, @data y @ para src/ en vite.config.js, con su espejo de rutas en jsconfig.json para el editor.",
+            "consequences": [
+                "Imports estables sin importar la profundidad del archivo.",
+                "Hay dos fuentes de verdad (Vite y jsconfig) que deben mantenerse alineadas."
+            ],
+            "alternatives": [
+                "Solo alias en Vite: el editor no resolvía rutas ni autocompletaba."
+            ]
+        }
+    ]
+}

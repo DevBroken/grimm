@@ -1,0 +1,13 @@
+/* Season: navegación entre temporadas */
+.season-nav {
+    display: flex;
+    gap: .8rem;
+    flex-wrap: wrap;
+    margin-bottom: .5rem;
+}
+
+@media (width <= 760px) {
+    .season-nav .btn {
+        flex: 1 1 auto;
+    }
+}

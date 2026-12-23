@@ -1,0 +1,116 @@
+/* Elenco */
+.cast-filters {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+
+    label {
+        display: grid;
+        gap: .35rem;
+        font-weight: 600;
+    }
+
+    input[type='search'],
+    select {
+        background: var(--bg-2);
+        color: var(--text);
+        border: 1px solid var(--gold-deep);
+        border-radius: 8px;
+        padding: .65rem .8rem;
+        font: inherit;
+        min-width: min(240px, 100%);
+        max-width: 100%;
+        min-height: 44px;
+    }
+}
+.cast-clear {
+    background: none;
+    border: 0;
+    padding: .35rem 0;
+    min-height: 44px;
+    margin-left: 1rem;
+    color: var(--gold);
+    font: inherit;
+    font-size: .95rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    cursor: pointer;
+
+    &:hover {
+        color: #e3c893;
+    }
+}
+.card.cast-card {
+    display: flex;
+    flex-direction: column;
+}
+.card.cast-card img,
+.card.cast-card .card-placeholder {
+    aspect-ratio: 3 / 4;
+    object-position: center top;
+}
+.cast-card .card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.cast-card .cast-count {
+    margin-top: auto;
+    padding-top: .6rem;
+}
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .4rem;
+    margin-top: 2.5rem;
+}
+.page-btn {
+    min-width: 2.75rem;
+    min-height: 44px;
+    padding: .5rem .75rem;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+
+    &:hover:not(:disabled) {
+        border-color: var(--gold-deep);
+    }
+
+    &.current {
+        background: var(--blood);
+        border-color: var(--blood);
+        color: #fff;
+    }
+
+    &:disabled {
+        opacity: .45;
+        cursor: default;
+    }
+}
+.page-gap {
+    color: var(--muted);
+    padding-inline: .2rem;
+}
+
+@media (width <= 760px) {
+    .cast-filters label {
+        flex: 1 1 200px;
+    }
+}
+
+@media (forced-colors: active) {
+    .page-btn {
+        border: 1px solid CanvasText;
+    }
+    .page-btn.current {
+        forced-color-adjust: none;
+    }
+}

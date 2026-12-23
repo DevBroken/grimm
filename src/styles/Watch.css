@@ -1,0 +1,67 @@
+/* Ver episodio */
+.player-wrap {
+    /* 16/9, pero sin pasarse del alto libre del viewport: se reservan unos
+        22rem para cabecera, título y controles, y es el ancho el que cede.
+        Así en pantallas anchas y bajas el episodio siguiente queda a la vista. */
+    aspect-ratio: 16 / 9;
+    width: min(100%, max(240px, calc((100dvh - 22rem) * 16 / 9)));
+    margin: 1.2rem auto 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #000;
+
+    iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+    }
+}
+.watch-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.2rem;
+}
+.episode-select {
+    display: grid;
+    gap: .35rem;
+    font-weight: 600;
+
+    select {
+        background: var(--bg-2);
+        color: var(--text);
+        border: 1px solid var(--gold-deep);
+        border-radius: 8px;
+        padding: .6rem .8rem;
+        font: inherit;
+        width: 100%;
+        max-width: 340px;
+        min-height: 44px;
+    }
+}
+.synopsis {
+    max-width: 75ch;
+    margin-top: 2rem;
+}
+@media (width >= 992px) {
+    .player-wrap {
+        /* Pantalla ancha: se reserva menos alto y el reproductor crece algo. */
+        width: min(100%, max(240px, calc((100dvh - 16rem) * 16 / 9)));
+    }
+}
+@media (width <= 760px) {
+    .watch-nav {
+        justify-content: center;
+    }
+    .episode-select {
+        width: 100%;
+        max-width: 340px;
+    }
+    .watch-nav .btn {
+        flex: 1 1 auto;
+    }
+}

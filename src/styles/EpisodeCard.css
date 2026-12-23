@@ -1,0 +1,7 @@
+/* EpisodeCard: nota media del episodio en la tarjeta. */
+.rating {
+    color: var(--gold);
+    font-size: .85rem;
+    margin-left: .5rem;
+    white-space: nowrap;
+}

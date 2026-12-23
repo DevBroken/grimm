@@ -1,0 +1,5 @@
+/* WesenCard: retrato woged de la tarjeta, anclado arriba para no cortar la cabeza. */
+.card.wesen-card img.wesen-photo {
+    aspect-ratio: 4 / 3;
+    object-position: center top;
+}

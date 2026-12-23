@@ -1,0 +1,28 @@
+/* WesenDetail: emblema grande y nota del Grimm. */
+.wesen-emblem.big {
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius);
+    border: 1px solid var(--gold-deep);
+    font-size: 4rem;
+}
+
+.grimm-note {
+    border: 1px solid var(--gold-deep);
+    background: var(--bg-2);
+    border-radius: var(--radius);
+    padding: 1rem 1.3rem;
+    margin-top: 1.6rem;
+
+    h2 {
+        margin-top: 0;
+        font-size: 1.15rem;
+        color: var(--gold);
+    }
+}
+
+@media (width <= 760px) {
+    .wesen-emblem.big {
+        max-width: 280px;
+        margin-inline: auto;
+    }
+}

@@ -8,13 +8,17 @@
         <link rel="icon" type="image/png" href="/favicon.png" sizes="256x256" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <title>Grimm - El Diario de la Tía Marie</title>
-        <!-- Cinzel se sirve en local desde /fonts (ver @font-face en src/styles/index.css) -->
+        <!-- Cinzel e Inter se sirven en local desde /fonts (ver @font-face en src/styles/index.css) -->
         <link rel="preload" href="/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="preconnect" href="https://image.tmdb.org" />
+        <!-- Fondo del hero de la portada: se precarga para que no espere al JS ni a la API -->
         <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-            rel="stylesheet"
+            rel="preload"
+            as="image"
+            href="https://image.tmdb.org/t/p/w1280/oS3nip9GGsx5A7vWp8A1cazqJlF.jpg"
+            imagesrcset="https://image.tmdb.org/t/p/w500/oS3nip9GGsx5A7vWp8A1cazqJlF.jpg 500w, https://image.tmdb.org/t/p/w780/oS3nip9GGsx5A7vWp8A1cazqJlF.jpg 780w, https://image.tmdb.org/t/p/w1280/oS3nip9GGsx5A7vWp8A1cazqJlF.jpg 1280w"
+            imagesizes="100vw"
+            fetchpriority="high"
         />
     </head>
     <body>

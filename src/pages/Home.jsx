@@ -14,14 +14,17 @@ export default function Home() {
     if (loading) return <Loading text="Abriendo el diario…" />;
     if (error) return <ErrorState error={error} retry={retry} />;
 
-    const backdrop = tmdbImage(show.backdrop_path, 'w1280');
+    const backdrop = tmdbImage(show.backdrop_path, 'w780');
+    const backdropSrcSet = show.backdrop_path
+        ? `${tmdbImage(show.backdrop_path, 'w500')} 500w, ${tmdbImage(show.backdrop_path, 'w780')} 780w, ${tmdbImage(show.backdrop_path, 'w1280')} 1280w`
+        : undefined;
     const seasons = (show.seasons || []).filter((s) => s.season_number > 0);
     const last = getLastWatched();
 
     return (
         <>
             <section className="hero">
-                {backdrop && <img className="hero-bg" src={backdrop} alt="" aria-hidden="true" />}
+                {backdrop && <img className="hero-bg" src={backdrop} srcSet={backdropSrcSet} sizes="100vw" fetchPriority="high" alt="" aria-hidden="true" />}
                 <div className="hero-overlay" aria-hidden="true" />
                 <div className="container hero-content">
                     <p className="eyebrow gold">

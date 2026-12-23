@@ -35,7 +35,7 @@ export default function Header() {
     return (
         <header className="site-header">
             <div className="container header-inner">
-                <NavLink to="/" className="brand" aria-label="Grimm, inicio">
+                <NavLink to="/" className="brand" aria-label="Grimm El Diario de la Tía Marie, inicio">
                     <img className="brand-mark" src="/favicon.png" alt="" width="42" height="42" aria-hidden="true" />
                     <span>GRIMM<small>El Diario de la Tía Marie</small></span>
                 </NavLink>

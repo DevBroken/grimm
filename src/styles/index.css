@@ -412,8 +412,9 @@ h1, h2, h3 {
 .state {
     text-align: center;
     padding: 4rem 1rem;
-    /* Reserva casi todo el alto visible: el pie no salta cuando llega el contenido (CLS). */
-    min-height: calc(100dvh - 12rem);
+    /* Reserva el alto visible completo: el pie arranca fuera de pantalla
+        y no salta cuando llega el contenido (CLS). */
+    min-height: calc(100dvh - 6rem);
 }
 .state-error {
     color: var(--text);
